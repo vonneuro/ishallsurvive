@@ -109,9 +109,9 @@ moves it and what it is doing (for example `SNN NANO LIVE · CHASE`).
 | Tracker | Chases Francis inside its detection range. | Anywhere |
 | Neuromorphic (simulation) | Two leaky integrate-and-fire neurons, one for each side, drive a motor signal: pulsed, gradual pursuit. | Anywhere |
 | Hardware (coprocessor) | Asks a hardware driver for each move. Without one it tracks (`HW OFFLINE`). | Desktop, with the [HTTP bridge](CONNECT.md#3-plug-in-your-own-hardware) |
-| P-bit (emulated) | Each step samples a probabilistic bit, P(+1) = (1 + tanh βh)/2: +1 goes right, −1 left. Set h, β and the interval in the menu. | vonNeuro lab toolkit |
-| Memristor reservoir (emulated) | Learns a readout of an emulated memristor's resistance, then follows Francis with its lag. | vonNeuro lab toolkit |
-| Spiking reservoir (Quickprop) | A 24-neuron recurrent spiking network; only its readout is trained, with Quickprop, while the enemies patrol. | vonNeuro lab toolkit |
+| P-bit (emulated) | Each step samples a probabilistic bit, P(+1) = (1 + tanh βh)/2: +1 goes right, −1 left. Set h, β and the interval in the menu. | Desktop, with the vonNeuro emulators |
+| Memristor reservoir (emulated) | Learns a readout of an emulated memristor's resistance, then follows Francis with its lag. | Desktop, with the vonNeuro emulators |
+| Spiking reservoir (Quickprop) | A 24-neuron recurrent spiking network; only its readout is trained, with Quickprop, while the enemies patrol. | Desktop, with the vonNeuro emulators |
 | Live black-box tracker | Steered by a circuit measured on the lab's waveform generator and scope. | vonNeuro lab bench |
 | Nano p-bit source | Real random bits from the p-bit board on the vonNeuro bench. | Signed in, when that device is online |
 | RC factory (16 coprocessors) | Each enemy gets one of 16 RC circuits from the bench. A readout trained on that circuit's measurements decides; channels that failed training track instead. | Anywhere (exact emulation); live measurements when signed in and the board is free |
@@ -120,8 +120,10 @@ moves it and what it is doing (for example `SNN NANO LIVE · CHASE`).
 | SNN Nano brain | A spiking network of 8 neurons: 4 senses, 4 behaviours. | Anywhere (recorded answers); live on the Nano when signed in |
 | AKD1500 brain | A one-bit network for the BrainChip AKD1500, evaluated exactly. | Anywhere |
 
-The entries marked *vonNeuro lab toolkit* need the lab's Python simulators, which are not in this
-repository. Without them the enemies keep wandering and their label explains why.
+The entries marked *with the vonNeuro emulators* run on [the emulators of vonNeuro](../emulators/README.md),
+the Python models of the bench's devices included in `emulators/`. The game starts them by itself; it
+needs Python 3.10 or newer on your computer (set `VOLT_PYTHON` if Godot does not find it). While they
+start and train, the enemies patrol; if Python is missing, they keep wandering and their label says why.
 
 ### The two behaviour brains
 
@@ -154,7 +156,7 @@ The models are in `bundled/Hardware/game_brains/`.
 Under **Second device — Defense** an enemy can get a second brain that predicts when Francis is about to
 strike, from his distance, height, facing and weapon state. When it predicts a threat, the enemy steps
 back and guards for 0.35 s; a guard reduces the damage it takes by one (never below 1). The choices are
-an SNN or a memristor emulator (vonNeuro lab toolkit), or the **memristor array**, a readout trained on
+an SNN or a memristor emulator (desktop, with the vonNeuro emulators), or the **memristor array**, a readout trained on
 the bench's memristor array (anywhere, with live measurements when available).
 
 ## Signing in to vonNeuro
@@ -187,8 +189,9 @@ training loss and validation, and, under **Device role**, the defense device or 
   godot --headless --path . --script res://tests/level10.gd
   ```
 
-  Each prints `PASS`/`FAIL` lines and exits with 1 on a failure. Tests that need the vonNeuro lab
-  toolkit or bench hardware (names with `live`, `messenger`, `nano` or `level0_`) fail without them.
+  Each prints `PASS`/`FAIL` lines and exits with 1 on a failure. Tests that need bench hardware or a
+  vonNeuro server (names with `live`, `messenger`, `nano` or `level0_`) fail without them.
+- `emulators/` holds the vonNeuro emulators (Python) that the emulated modes start; see its README.
 - `tools/capture_screenshots.gd` regenerates the pictures in `docs/screenshots/`:
   `godot --path . --script res://tools/capture_screenshots.gd -- --out docs/screenshots`
 - To build the browser version, install Godot's export templates and export the **Web** preset

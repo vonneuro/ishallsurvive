@@ -46,6 +46,13 @@ behaviour brains trained for real chips: the **SNN Nano** (16 spiking neurons on
 the **AKD1500** (a BrainChip Akida neuromorphic processor). The [manual](docs/MANUAL.md#enemy-ai) lists
 what each one does and where it runs.
 
+## The vonNeuro emulators
+
+The folder [`emulators/`](emulators/README.md) holds **the emulators of vonNeuro**: the Python models of
+the devices on the vonNeuro bench (p-bits, memristors, a spiking reservoir, the SNN Nano), the VOLT
+language that programs them, and the trainers of the behaviour brains. The desktop game starts them by
+itself for its emulated modes; you only need Python 3.10 or newer.
+
 ## Make your own enemy, or connect your own hardware
 
 [docs/CONNECT.md](docs/CONNECT.md) explains the ways in:
@@ -71,7 +78,7 @@ AI coding assistants Claude (Anthropic) and Codex (OpenAI). See [CREDITS.md](CRE
 
 ## License
 
-- **Code** (scripts, scenes, tests, tools): [MIT](LICENSE).
+- **Code** (scripts, scenes, tests, tools, the vonNeuro emulators): [MIT](LICENSE).
 - **Art, story and video** made for the game: [CC BY 4.0](LICENSE-ASSETS.md).
 - **Music** is by Karl Casey at White Bat Audio, under his own terms; see [CREDITS.md](CREDITS.md).
 - "vonNeuro", "I Shall Survive" and the vonNeuro logo are names of the project. The licenses above do

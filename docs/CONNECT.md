@@ -194,6 +194,10 @@ The trained models are in `bundled/Hardware/game_brains/`:
 - `snn_nano/model.json` holds the spiking network (synaptic weights, biases, drive, time step) and, for
   each of the 16 states, the spike counts of the reference simulation and of the Nano.
 
+The trainers that produced both models are in
+[`emulators/game_brains/`](../emulators/README.md#training-the-behaviour-brains), with the SNN Nano's
+reference simulator in `emulators/SnnNano/`.
+
 A good first exercise for a new chip is to make it reproduce the table above, record its answers, and
 compare them with the reference. A new brain that the game can select is a short addition to
 `scripts/behaviour_brain.gd` and `scripts/decision_provider.gd`.

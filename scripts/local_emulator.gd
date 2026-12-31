@@ -44,9 +44,12 @@ func result() -> Dictionary:
 	return {"ok": not endpoint.is_empty(), "endpoint": endpoint, "error": error}
 
 func launch() -> void:
+	# The lab checkout keeps the emulators in ../Hardware; the public repository ships them in emulators/.
 	var script := ProjectSettings.globalize_path("res://../Hardware/game_emulator.py")
 	if not FileAccess.file_exists(script):
-		error = "This mode needs the vonNeuro lab toolkit next to the game. Play it at hub.vonneuro.com/play, or pick another enemy AI."
+		script = ProjectSettings.globalize_path("res://emulators/game_emulator.py")
+	if not FileAccess.file_exists(script):
+		error = "The vonNeuro emulators (emulators/game_emulator.py) are missing. Play this mode at hub.vonneuro.com/play, or pick another enemy AI."
 		return
 	var candidates: Array[String] = []
 	var configured := OS.get_environment("VOLT_PYTHON")

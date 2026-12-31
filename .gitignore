@@ -7,6 +7,10 @@
 # The soundtrack is not redistributed here (see CREDITS.md); keep a local copy out of commits.
 assets/music/*.mp3
 
+# Python caches (they record local paths)
+__pycache__/
+*.pyc
+
 # OS files
 .DS_Store
 Thumbs.db
