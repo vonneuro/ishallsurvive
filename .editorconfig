@@ -1,0 +1,8 @@
+# Preserve UI symbols when editing on Windows or macOS.
+[*.{gd,tscn,tres,godot,md}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.gd]
+indent_style = tab

@@ -1,0 +1,12 @@
+# Godot cache and exports
+.godot/
+*.tmp
+/build/
+/export/
+
+# The soundtrack is not redistributed here (see CREDITS.md); keep a local copy out of commits.
+assets/music/*.mp3
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c80hqtecge8es"]
+
+[ext_resource type="Script" uid="uid://03lfvm71ibj5" path="res://scripts/game.gd" id="1"]
+
+[node name="NeuroRunner" type="Node2D"]
+script = ExtResource("1")

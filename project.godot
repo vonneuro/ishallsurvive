@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="I Shall Survive"
+run/main_scene="res://menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+MessengerConnection="*res://scripts/messenger_connection.gd"
+NanoSource="*res://scripts/nano_source.gd"
+GameControls="*res://scripts/game_controls.gd"
+BackgroundMusic="*res://scripts/background_music.gd"
+LocalEmulator="*res://scripts/local_emulator.gd"
+LocalLiveService="*res://scripts/local_live_service.gd"
+PolicyBridge="*res://scripts/policy_bridge.gd"
+HttpBridge="*res://scripts/http_bridge.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/live_hardware/plugin.cfg")
+
+[hardware]
+
+live/auto_start=true
+live/serial="SN:210384B2FA20"
+live/profile="led_rc"
+live/peak_voltage=5.0
+live/voltage_limit=5.01
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035, 0.055, 0.1, 1)

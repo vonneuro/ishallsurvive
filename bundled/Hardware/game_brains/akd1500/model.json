@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "fixture_id": "akd1500_brain",
+  "task": "behaviour_v1",
+  "senses": [
+    "NEAR",
+    "ABOVE",
+    "HURT",
+    "TIRED"
+  ],
+  "behaviours": [
+    "RETREAT",
+    "HOLD",
+    "FLANK",
+    "CHASE"
+  ],
+  "decision": "first neuron that fires; none fires: CHASE",
+  "created_utc": "2026-12-28T17:30:07+00:00",
+  "device": {
+    "owner": "admin",
+    "slug": "brainboard1500"
+  },
+  "neurons": [
+    {
+      "behaviour": "RETREAT",
+      "weights": [
+        7,
+        0,
+        7,
+        0
+      ],
+      "threshold": 10,
+      "margin": 4
+    },
+    {
+      "behaviour": "HOLD",
+      "weights": [
+        -3,
+        6,
+        0,
+        3
+      ],
+      "threshold": 1,
+      "margin": 2
+    },
+    {
+      "behaviour": "FLANK",
+      "weights": [
+        7,
+        0,
+        0,
+        -7
+      ],
+      "threshold": 3,
+      "margin": 4
+    },
+    {
+      "behaviour": "CHASE",
+      "weights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "threshold": -1,
+      "margin": 1
+    }
+  ],
+  "akida_weights": [
+    7,
+    0,
+    7,
+    0,
+    -3,
+    6,
+    0,
+    3,
+    7,
+    0,
+    0,
+    -7,
+    0,
+    0,
+    0,
+    0
+  ],
+  "akida_thresholds": [
+    10,
+    1,
+    3,
+    -1
+  ],
+  "table": [
+    {
+      "state": 0,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 0,
+        "HURT": 0,
+        "TIRED": 0
+      },
+      "behaviour": "CHASE",
+      "spikes": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 1,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 0,
+        "HURT": 0,
+        "TIRED": 1
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 2,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 0,
+        "HURT": 1,
+        "TIRED": 0
+      },
+      "behaviour": "CHASE",
+      "spikes": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 3,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 0,
+        "HURT": 1,
+        "TIRED": 1
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 4,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 1,
+        "HURT": 0,
+        "TIRED": 0
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 5,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 1,
+        "HURT": 0,
+        "TIRED": 1
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 6,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 1,
+        "HURT": 1,
+        "TIRED": 0
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 7,
+      "senses": {
+        "NEAR": 0,
+        "ABOVE": 1,
+        "HURT": 1,
+        "TIRED": 1
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 8,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 0,
+        "HURT": 0,
+        "TIRED": 0
+      },
+      "behaviour": "FLANK",
+      "spikes": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": 9,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 0,
+        "HURT": 0,
+        "TIRED": 1
+      },
+      "behaviour": "CHASE",
+      "spikes": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 10,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 0,
+        "HURT": 1,
+        "TIRED": 0
+      },
+      "behaviour": "RETREAT",
+      "spikes": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": 11,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 0,
+        "HURT": 1,
+        "TIRED": 1
+      },
+      "behaviour": "RETREAT",
+      "spikes": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 12,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 1,
+        "HURT": 0,
+        "TIRED": 0
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": 13,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 1,
+        "HURT": 0,
+        "TIRED": 1
+      },
+      "behaviour": "HOLD",
+      "spikes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "state": 14,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 1,
+        "HURT": 1,
+        "TIRED": 0
+      },
+      "behaviour": "RETREAT",
+      "spikes": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": 15,
+      "senses": {
+        "NEAR": 1,
+        "ABOVE": 1,
+        "HURT": 1,
+        "TIRED": 1
+      },
+      "behaviour": "RETREAT",
+      "spikes": [
+        1,
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "validation": {
+    "backend": "Akida 2.19.3 software (emulated, no board)",
+    "states": 16,
+    "akida_agreement": 16,
+    "policy_correct": 16,
+    "chip": false,
+    "note": "checked in the official Akida software backend; the chip runs only the verified ring network until board power and a custom-network operation are enabled"
+  }
+}

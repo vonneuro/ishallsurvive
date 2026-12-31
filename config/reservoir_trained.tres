@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mode = 5
+reservoir_interval = 0.1
+reservoir_use_weights = true
+reservoir_weight = 5.19132147
+reservoir_bias = -4.33631663

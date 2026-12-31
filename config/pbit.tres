@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mode = 4
+pbit_interval = 1.2
+pbit_field = 0.5
+pbit_beta = 1.0
